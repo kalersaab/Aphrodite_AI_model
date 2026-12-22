@@ -32,9 +32,17 @@ private:
     math::Matrix cached_q_;
     math::Matrix cached_k_;
     math::Matrix cached_v_;
-    math::Matrix cached_attn_weights_;
-    math::Matrix cached_attn_output_;
+    
+    std::vector<math::Matrix> cached_q_heads_;
+    std::vector<math::Matrix> cached_k_heads_;
+    std::vector<math::Matrix> cached_v_heads_;
+    std::vector<math::Matrix> cached_attn_weights_heads_;
+    std::vector<math::Matrix> cached_attn_output_heads_;
+    
     bool use_causal_mask_;
+    
+    std::vector<math::Matrix> split_heads(const math::Matrix& x) const;
+    math::Matrix merge_heads(const std::vector<math::Matrix>& heads) const;
     
     math::Matrix apply_causal_mask(const math::Matrix& scores);
     math::Matrix softmax_rows(const math::Matrix& x);

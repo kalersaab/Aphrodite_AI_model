@@ -24,7 +24,6 @@ Metrics are printed as CSV-like lines. Best weights are saved to `checkpoints/ap
 
 ## Current limitations (intentional and important)
 - Checkpoints currently store model weights + configuration + step + validation loss; Adam moment state is not yet persisted, so this is best-model saving, not exact optimizer-state resume.
-- The current attention implementation uses a causal scaled dot-product attention calculation but does not yet split projections into independent attention heads despite the `num_heads` configuration. Correct multi-head splitting and gradient tests are a follow-up correctness milestone.
 - Training uses one sequence per update; this is a small educational baseline, not a high-throughput trainer.
 - Tiny Shakespeare is too small for broad language understanding. The target is to verify decreasing loss and recognizable character-level patterns.
 
